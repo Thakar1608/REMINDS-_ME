@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="css/style.css">
+
+<div id="navbar"></div>
+<div id="sidebar"></div>
+
+<div class="content">
+
+<h2>Family Dashboard</h2>
+
+<div id="alerts"></div>
+
+</div>
+
+<script>
+
+fetch("components/navbar.html").then(r=>r.text()).then(d=>navbar.innerHTML=d);
+fetch("components/sidebar.html").then(r=>r.text()).then(d=>sidebar.innerHTML=d);
+
+</script>
+
+<script type="module" src="js/family.js"></script>

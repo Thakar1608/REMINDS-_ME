@@ -1,0 +1,108 @@
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">
+            <svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <path
+                    d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z">
+                </path>
+                <polyline points="8 12 11 15 16 9"></polyline>
+            </svg>
+        </div>
+        Remind Me
+    </div>
+
+    <div class="nav-links">
+        <a href="#" class="nav-item active" id="nav-dashboard">
+            <svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Dashboard
+        </a>
+        <a href="#" class="nav-item" id="nav-care-hub" style="display: none;">
+            <svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v4l3 3"></path>
+            </svg>
+            Care Hub
+        </a>
+        <a href="#" class="nav-item" id="nav-patient-management" style="display: none;">
+            <svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Patient Management
+        </a>
+        <a href="#" class="nav-item" id="nav-admin-overview" style="display: none;">
+            <svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Admin Overview
+        </a>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-profile">
+            <div class="avatar" id="sidebar-avatar">U</div>
+            <div class="user-info">
+                <span class="user-name" id="sidebar-email">user@email.com</span>
+                <span class="user-role" id="sidebar-role">Role</span>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+            <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Logout
+        </button>
+    </div>
+</div>
+
+<script>
+    // In a real scenario, this would be updated dynamically via Firebase
+    // For visual parity, we'll try to sync it if data is loaded later in the page.
+    setTimeout(() => {
+        // Logic to show correct navigation link based on current page
+        const isFamily = window.location.pathname.includes('family.html');
+        const isPatient = window.location.pathname.includes('patient.html');
+        const isAdmin = window.location.pathname.includes('admin.html');
+
+        if (isAdmin) {
+            document.getElementById('nav-admin-overview').style.display = 'flex';
+        } else if (isFamily) {
+            document.getElementById('nav-patient-management').style.display = 'flex';
+        } else if (isPatient) {
+            document.getElementById('nav-care-hub').style.display = 'flex';
+        }
+    }, 100);
+
+    // Attach listener instead of window scoping for fetched components
+    setTimeout(() => {
+        const logoutBtn = document.querySelector('.logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function () {
+                import("./js/firebase.js").then((firebaseModule) => {
+                    import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js").then((authModule) => {
+                        authModule.signOut(firebaseModule.auth).then(() => {
+                            window.location = "index.html";
+                        }).catch((error) => {
+                            console.error("Logout Error:", error);
+                            window.location = "index.html";
+                        });
+                    });
+                }).catch(err => {
+                    console.error("Failed to load firebase for logout:", err);
+                    window.location = "index.html";
+                });
+            });
+        }
+    }, 200);
+</script>

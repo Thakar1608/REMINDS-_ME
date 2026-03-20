@@ -1,0 +1,59 @@
+body{
+margin:0;
+font-family:Arial;
+background:#020617;
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+height:60px;
+background:#1e293b;
+display:flex;
+align-items:center;
+padding:0 20px;
+font-weight:bold;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+top:60px;
+left:0;
+width:240px;
+height:100%;
+background:#020617;
+padding:20px;
+border-right:1px solid #1e293b;
+}
+
+.sidebar p{
+padding:10px;
+cursor:pointer;
+border-radius:6px;
+transition:0.3s;
+}
+
+.sidebar p:hover{
+background:#1e293b;
+}
+
+/* CONTENT AREA */
+.content{
+margin-left:260px;
+margin-top:80px;
+padding:20px;
+}
+
+/* CARD DESIGN */
+.card{
+background:#0f172a;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}

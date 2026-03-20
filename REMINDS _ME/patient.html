@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="css/style.css">
+
+<div id="navbar"></div>
+<div id="sidebar"></div>
+
+<div class="content">
+
+<h2>Patient Dashboard</h2>
+
+<div id="map" style="height:400px"></div>
+
+</div>
+
+<div id="sos"></div>
+
+<script>
+
+fetch("components/navbar.html").then(r=>r.text()).then(d=>navbar.innerHTML=d);
+fetch("components/sidebar.html").then(r=>r.text()).then(d=>sidebar.innerHTML=d);
+fetch("components/sos-button.html").then(r=>r.text()).then(d=>sos.innerHTML=d);
+
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAP_KEY"></script>
+<script type="module" src="js/patient.js"></script>
